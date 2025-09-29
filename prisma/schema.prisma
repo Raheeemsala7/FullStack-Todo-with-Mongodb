@@ -14,13 +14,16 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Lesson {
-  id           String  @id @default(auto()) @map("_id") @db.ObjectId
-  title        String
-  description  String?
-  thumbnailKey String?
-  videokey     String?
-  position     Int
+model Todos {
+  id          String  @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  description String?
+  complete    Boolean @default(false)
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("todos")
 }
 
 model User {
@@ -33,6 +36,7 @@ model User {
   updatedAt     DateTime  @default(now()) @updatedAt
   sessions      Session[]
   accounts      Account[]
+  Todos         Todos[]
 
   @@unique([email])
   @@map("user")
